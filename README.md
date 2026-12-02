@@ -13,16 +13,19 @@ Restart Claude Code. Needs `node` on your PATH (the hooks are plain Node scripts
 
 ## My numbers
 
-Measured from my own local transcripts, 33 days before installing versus the 29 days after, on a Claude subscription with mostly Opus 5.5. Reproduce yours with `node bin/compare.mjs <install date>`.
+Measured from my own local transcripts, 33 days before installing versus the 29 days after, on a Claude subscription with mostly Opus 5.5. Reproduce the token numbers with `node bin/compare.mjs <install date>`; for dollars, pass a price file to `bin/analyze-transcripts.mjs --pricing` (see `--help`).
 
 | | Before | After | Change |
 |---|---:|---:|---:|
+| Cost per model call at API list prices | $0.0861 | $0.0467 | **-46%** |
 | Average context per model call | 285,524 | 100,921 | **-65%** |
 | 90th percentile session peak | 544,693 | 175,450 | **-68%** |
 | Main sessions that went over 200k tokens | 36% | 3% | **-33 pts** |
 | Model calls in the period | 9,896 | 26,759 | 2.7x more work |
 | Calls run by subagents | 860 | 5,879 | 6.8x |
 | Share of calls on Opus | 77% | 69% | -8 pts |
+
+**About $1,050 saved in 29 days.** The 26,680 calls after the switch came to $1,246 at API list prices. At my old cost per call they would have been $2,297. I am on a subscription, so for me this shows up as hitting plan limits later rather than a smaller bill.
 
 I did 2.7x as many model calls after the switch while total input tokens stayed about flat, because each call carried about a third of the context.
 
