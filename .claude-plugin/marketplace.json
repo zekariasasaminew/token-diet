@@ -1,0 +1,11 @@
+{
+  "name": "token-diet",
+  "owner": { "name": "zekariasasaminew", "url": "https://github.com/zekariasasaminew" },
+  "plugins": [
+    {
+      "name": "token-diet",
+      "source": "./",
+      "description": "Cut Claude Code token use: hand off before context bloats, keep the prompt cache warm, catch cold-cache prompts, and push bulk work to cheaper subagents."
+    }
+  ]
+}
