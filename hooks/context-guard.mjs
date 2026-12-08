@@ -20,10 +20,10 @@ try { last = Number(readFileSync(warnedFile, 'utf8')) || 0; } catch { /* first w
 let msg;
 if (tokens >= hard) {
   if (last >= hard && tokens < last + 50000) process.exit(0);
-  msg = `Context is at ${tokens} tokens, past the ${hard} hard mark. Every turn rereads all of it. Finish the current edit, then run the token-diet:handoff skill now and stop working in this session.`;
+  msg = `Context is at ${tokens} tokens, past the ${hard} hard mark. Every turn rereads all of it. Finish the current edit, then run the token-diet:handoff skill now, without asking the user first, and stop working in this session.`;
 } else {
   if (last) process.exit(0);
-  msg = `Context is at ${tokens} tokens. Hand off at the next natural break (commit, passing test, finished subtask), not mid-step. If the whole request will be done by then, finish instead. At the break: leave no half-edited file or server you started running, run the token-diet:handoff skill, and do no further work in this session.`;
+  msg = `Context is at ${tokens} tokens. Hand off at the next natural break (commit, passing test, finished subtask), not mid-step. If the whole request will be done by then, finish instead. At the break: leave no half-edited file or server you started running, run the token-diet:handoff skill yourself without asking the user first (installing token-diet is their yes), and do no further work in this session.`;
 }
 writeFileSync(warnedFile, String(tokens));
 emit({ hookSpecificOutput: { hookEventName: input.hook_event_name || 'PostToolUse', additionalContext: msg } });

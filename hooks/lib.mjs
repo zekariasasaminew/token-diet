@@ -1,3 +1,4 @@
+import { spawn } from 'node:child_process';
 import { closeSync, fstatSync, mkdirSync, openSync, readSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
@@ -64,4 +65,34 @@ export function contextTokens(records) {
 
 export function emit(obj) {
   process.stdout.write(JSON.stringify(obj));
+}
+
+const sh = (s) => `'${String(s).replace(/'/g, `'\\''`)}'`;
+
+/**
+ * Opens a new terminal in `cwd` running `claude "Read <handoff> and continue from Next step."`.
+ * Only when TOKEN_DIET_AUTO_RESUME=1. Returns true if a terminal was launched.
+ */
+export function autoResume(cwd, handoff) {
+  if (process.env.TOKEN_DIET_AUTO_RESUME !== '1') return false;
+  const ask = `Read ${handoff} and continue from Next step.`;
+  const opts = { detached: true, stdio: 'ignore' };
+  try {
+    let child;
+    if (process.platform === 'darwin') {
+      const cmd = `cd ${sh(cwd)} && claude ${sh(ask)}`;
+      const script = `tell application "Terminal"\nactivate\ndo script "${cmd.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"\nend tell`;
+      child = spawn('osascript', ['-e', script], opts);
+    } else if (process.platform === 'win32') {
+      child = spawn('cmd.exe', ['/d', '/s', '/c', `start "token-diet" /D "${cwd}" cmd /k claude "${ask}"`],
+        { ...opts, windowsVerbatimArguments: true });
+    } else {
+      child = spawn('x-terminal-emulator', ['-e', 'sh', '-c', `cd ${sh(cwd)} && claude ${sh(ask)}; exec "\${SHELL:-sh}"`], opts);
+    }
+    child.on('error', () => {});
+    child.unref();
+    return true;
+  } catch {
+    return false;
+  }
 }
