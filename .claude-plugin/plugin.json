@@ -1,6 +1,6 @@
 {
   "name": "token-diet",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Cut Claude Code token use: hand off before context bloats, keep the prompt cache warm, catch cold-cache prompts, and push bulk work to cheaper subagents.",
   "author": { "name": "zekariasasaminew", "url": "https://github.com/zekariasasaminew" },
   "homepage": "https://github.com/zekariasasaminew/token-diet",
