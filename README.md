@@ -89,6 +89,7 @@ Habits that matter as much as the plugin:
 | `TOKEN_DIET_COLD_HANDOFF_TTL` | 3600 | Idle seconds that count as a cold cache |
 | `TOKEN_DIET_COLD_HANDOFF_MIN_TOKENS` | 60000 | Skip cold handoff for smaller sessions |
 | `TOKEN_DIET_HANDOFF`, `TOKEN_DIET_KEEPWARM`, `TOKEN_DIET_COLD_HANDOFF` | on | Set to `0` to turn one off |
+| `TOKEN_DIET_AUTO_RESUME` | off | Set to `1` to open a new terminal that continues from each handoff (macOS Terminal, Windows cmd, Linux `x-terminal-emulator`). Spends tokens unattended |
 | `TOKEN_DIET_HOME` | `~/.token-diet` | Where state and handoffs go |
 
 ## Limits

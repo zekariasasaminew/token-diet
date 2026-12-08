@@ -17,7 +17,7 @@ A handoff is not free: the new session re-reads code and repeats some work. In o
 
 ## Where
 
-`~/.token-diet/handoffs/<repo-or-topic>-<YYYYMMDD-HHMM>.md` unless the user gave a path. Never inside the checkout.
+`~/.token-diet/handoffs/<repo-or-topic>-<YYYYMMDD-HHMM>.md` unless the user gave a path. Never inside the checkout. Write it with the Write tool: with `TOKEN_DIET_AUTO_RESUME=1`, that write opens a new terminal that continues from the file.
 
 ## What
 
@@ -33,7 +33,7 @@ Mark what was verified vs. assumed. Point to docs, diffs, commits and issues ins
 
 ## Then
 
-Stop background commands and servers you started, and let running subagents finish (they die with this session). Then reply with only the resume line, in one code block:
+Stop background commands and servers you started, and let running subagents finish (they die with this session). If the context guard asked for this handoff, do it without asking the user first. Then reply with only the resume line, in one code block (if a hook says a new terminal already took over, say that instead):
 
 ```
 claude "Read <absolute path> and continue from Next step."

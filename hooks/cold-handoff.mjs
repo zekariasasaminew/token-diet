@@ -4,7 +4,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { contextTokens, emit, enabled, handoffDir, num, readInput, stateDir, tailRecords } from './lib.mjs';
+import { autoResume, contextTokens, emit, enabled, handoffDir, num, readInput, stateDir, tailRecords } from './lib.mjs';
 
 if (!enabled('TOKEN_DIET_COLD_HANDOFF')) process.exit(0);
 const input = await readInput();
@@ -58,9 +58,16 @@ parts.push(`## Next step\n\nDo this new request from the user, verbatim:\n\n${pr
 writeFileSync(handoff, parts.join('\n\n') + '\n');
 writeFileSync(override, String(Date.now()));
 
+const resumed = autoResume(input.cwd || process.cwd(), handoff);
 emit({
   decision: 'block',
-  reason: `Cache was cold (${hours}h idle, ${tokens} tokens): sending this prompt would rewrite the whole context at the cache-write rate. Your prompt is saved in a handoff. Start a fresh session in this folder with:
+  reason: resumed
+    ? `Cache was cold (${hours}h idle, ${tokens} tokens), so your prompt moved to a handoff and a new terminal is continuing from it:
+
+  ${handoff}
+
+Or resend the prompt here to continue in this session anyway.`
+    : `Cache was cold (${hours}h idle, ${tokens} tokens): sending this prompt would rewrite the whole context at the cache-write rate. Your prompt is saved in a handoff. Start a fresh session in this folder with:
 
   claude "Read ${handoff} and continue from Next step."
 
